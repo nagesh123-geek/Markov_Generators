@@ -162,9 +162,6 @@ def train(kind,data_path,save_dir,epochs=5000,batch_size=128,lr=1e-4,workers=0):
 
 @torch.no_grad()
 def sample(kind,checkpoint,out_path,n_samples=10000,steps=500,batch_size=256,seed=1234):
-
-
-
     torch.manual_seed(seed)
     np.random.seed(seed)
     dt = T_MAX / steps
@@ -574,65 +571,9 @@ def sample(kind,checkpoint,out_path,n_samples=10000,steps=500,batch_size=256,see
 
         for s in range(3):
 
-            print(
-                f"{scale_names[s]}: "
-                f"count={scale_counts[s]}, "
-                f"fraction={scale_fractions[s]:.6f}")
+            print(f"{scale_names[s]}: count={scale_counts[s]}, fraction={scale_fractions[s]:.6f}")
 
         print("Total jumps:", total_jumps)
-        print("Saved:", stats_path)
-
-    # ========================================================
-    # SAVE COLLECTIVE STATISTICS
-    # ========================================================
-
-    if kind == "collective":
-
-        stats_path = out_path.replace(
-            ".npy",
-            "_collective_stats.npz"
-        )
-
-        np.savez(
-            stats_path,
-            group_counts=collective_group_counts,
-            group_rate_sum=collective_group_rates,
-            group_size=group_size
-        )
-
-        print("\nCOLLECTIVE STATISTICS")
-
-        for g in range(n_groups):
-
-            print(
-                f"Group {g}: "
-                f"coordinates {g*group_size}:"
-                f"{min((g+1)*group_size,DIM)}, "
-                f"events={collective_group_counts[g]}"
-            )
-
-        print("Saved:", stats_path)
-
-    # ========================================================
-    # SAVE HYBRID STATISTICS
-    # ========================================================
-
-    if kind == "hybrid":
-
-        stats_path = out_path.replace(
-            ".npy",
-            "_hybrid_stats.npz"
-        )
-
-        np.savez(
-            stats_path,
-            jump_count=hybrid_jump_count,
-            flow_updates=hybrid_flow_updates
-        )
-
-        print("\nHYBRID STATISTICS")
-        print("Continuous coordinate updates:", hybrid_flow_updates)
-        print("Discrete jump events:", hybrid_jump_count)
         print("Saved:", stats_path)
 
     # ========================================================
@@ -643,23 +584,11 @@ def sample(kind,checkpoint,out_path,n_samples=10000,steps=500,batch_size=256,see
 
     print("Model:", kind)
 
-    print(
-        "Final samples:",
-        final_arr.shape,
-        flush=True
-    )
+    print("Final samples:",final_arr.shape,flush=True)
 
-    print(
-        "Complete trajectory:",
-        trajectory_arr.shape,
-        flush=True
-    )
+    print("Complete trajectory:", trajectory_arr.shape,flush=True)
 
-    print(
-        "Time array:",
-        time_j.shape,
-        flush=True
-    )
+    print("Time array:",time_j.shape,flush=True)
 
     print("Saved:", out_path)
     print("Saved:", trajectory_path)
