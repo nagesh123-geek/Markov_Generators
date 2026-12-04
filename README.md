@@ -116,8 +116,14 @@ python sample.py
 
 Similarly, use the corresponding directories for the multiscale and low-rank generators.
 
-## Project Overview
+## Project
 
-The primary objective of this project is to investigate alternative Markov jump mechanisms for generative modeling of molecular conformational distributions. The three proposed approaches explore different ways of parameterizing and organizing transitions during the generative process.
+The primary objective of this project is to investigate alternative Markov jump mechanisms for generative modeling of molecular conformational distributions. We introduce three approaches—**Collective Jump Generator, Multiscale Jump Generator, and Low-Rank Jump Generator**—which explore different ways of parameterizing and organizing transitions during the generative process.
 
-The repository provides a unified implementation framework to facilitate training, sampling, and comparison of these three generative jump mechanisms.
+In the accompanying paper, we compare the proposed approaches with the baseline **Generator Matching (GM)** model. The implementation of the baseline model, along with the analysis code used in the study, is available in our previous project repository:
+
+**Previous project:** [Generative Jump Theory](https://github.com/nagesh123-geek/Generative_Jump_theory)
+
+The present project is a natural extension of this earlier work, building upon the original Generator Matching framework to investigate alternative and more structured jump mechanisms for molecular conformational sampling.
+
+This repository provides a unified implementation framework for training and sampling with the three proposed generators, enabling systematic comparison of their generative dynamics and sampling performance against the baseline Generator Matching model.
