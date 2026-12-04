@@ -4,7 +4,7 @@ set -e
 
 DATA="../../../ENHANCE_SAMPLING/TRPCAGE/10_DATA_TRPCAGE.npy"
 
-for d in collective_jump multiscale_jump lowrank_jump displacement_jump hybrid_jump_diffusion; do
+for d in collective_jump multiscale_jump lowrank_jump ; do
 
     echo ""
     echo "============================================================"
